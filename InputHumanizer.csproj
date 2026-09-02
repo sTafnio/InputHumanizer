@@ -1,15 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <!-- Core project settings -->
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <OutputType>Library</OutputType>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
-    <!-- Default -->
-    <PoeVersion>poe1</PoeVersion>
+    <!-- Auto-detect the game from the install this checkout lives in
+         (<root>\Plugins\Source\<plugin>): poe2 when ExileCore2.dll is in the
+         root, poe1 otherwise. An explicit -p:PoeVersion=... still wins. -->
+    <PoeVersion Condition="'$(PoeVersion)' == '' and Exists('$(MSBuildProjectDirectory)\..\..\..\ExileCore2.dll')">poe2</PoeVersion>
+    <PoeVersion Condition="'$(PoeVersion)' == ''">poe1</PoeVersion>
   </PropertyGroup>
   <!-- Compile-time symbols and package root -->
   <PropertyGroup Condition="'$(PoeVersion)' == 'poe1'">
