@@ -111,7 +111,7 @@ namespace InputHumanizer.Input
         private void TouchLastSendTime()
         {
             Interlocked.Exchange(ref _lastSendTicks, DateTime.UtcNow.Ticks);
-            LogMessage("Touched last send time.");
+            DebugLog("Touched last send time.");
         }
 
 
